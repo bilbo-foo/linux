@@ -796,9 +796,9 @@ impl<'a> InitDataBuilder::ver<'a> {
                     idle_off_delay_ms: AtomicU32::new(pwr.idle_off_delay_ms),
                     fender_idle_off_delay_ms: pwr.fender_idle_off_delay_ms,
                     fw_early_wake_timeout_ms: pwr.fw_early_wake_timeout_ms,
-                    cl_context_switch_timeout_ms: 40,
+                    cl_context_switch_timeout_ms: *crate::module_parameters::cl_switch_timeout_ms.value(),
                     #[ver(V >= V13_0B4)]
-                    cl_kill_timeout_ms: 50,
+                    cl_kill_timeout_ms: *crate::module_parameters::cl_kill_timeout_ms.value(),
                     #[ver(V >= V13_0B4)]
                     unk_11edc: 0,
                     #[ver(V >= V13_0B4)]

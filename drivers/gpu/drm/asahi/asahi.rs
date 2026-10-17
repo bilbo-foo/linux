@@ -55,5 +55,15 @@ kernel::module_platform_driver! {
             // permissions: 0o644,
             description: "Fully isolate GPU contexts (limits performance)",
         },
+        cl_switch_timeout_ms: u32 {
+            default: 40,
+            // permissions: 0,
+            description: "Compute context switch timeout in ms (firmware kills compute that cannot be preempted in time)",
+        },
+        cl_kill_timeout_ms: u32 {
+            default: 50,
+            // permissions: 0,
+            description: "Compute kill timeout in ms",
+        },
     },
 }
